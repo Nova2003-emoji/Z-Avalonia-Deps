@@ -1,0 +1,22 @@
+Z-Avalonia-Deps (Unofficial Runtime Dependency Builds)
+Copyright 2026 Nova2003-emoji
+
+This repository provides automated, unmodified runtime dependency builds
+derived from the open-source ZCode project:
+  https://github.com/zai-org/ZCode
+  Licensed under the Apache License, Version 2.0.
+
+Components included in releases:
+1. ZCode Agent (SEA & Node CJS bundle)
+   Built from unmodified upstream release tags of https://github.com/zai-org/ZCode
+   under Apache License 2.0. Each release archive includes upstream
+   THIRD-PARTY-NOTICES.md, LICENSE, and NOTICE.
+
+2. Node.js Portable Runtime (win-x64)
+   Official Node.js binary downloaded from https://nodejs.org/dist/ and verified
+   against upstream SHASUMS256.txt. Node.js is licensed under the MIT License
+   (https://github.com/nodejs/node/blob/main/LICENSE).
+
+Trademark notice:
+This is an unofficial community build repository and is not affiliated with,
+endorsed by, or sponsored by zai-org / ZCode.
