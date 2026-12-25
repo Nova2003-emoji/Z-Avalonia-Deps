@@ -79,8 +79,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Checkout this repo
-        uses: actions/checkout@v4
+      - name: Checkout this repo (SHA-256 compatible)
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "${{ github.ref_name }}" "https://github.com/${{ github.repository }}.git" .
 
       - name: Shallow clone upstream zai-org/ZCode
         env:
