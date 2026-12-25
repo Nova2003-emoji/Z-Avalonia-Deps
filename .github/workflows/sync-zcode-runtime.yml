@@ -129,7 +129,12 @@ jobs:
         working-directory: upstream
         run: |
           set -euo pipefail
-          pnpm install --registry=https://registry.npmjs.org --frozen-lockfile --ignore-scripts
+          # pnpm hoisted linker occasionally races when renaming nested esbuild temp dirs on hosted runners.
+          pnpm install --registry=https://registry.npmjs.org --frozen-lockfile --ignore-scripts --child-concurrency=1 || {
+            echo "First pnpm install hit transient rename race; cleaning node_modules and retrying..."
+            rm -rf node_modules
+            pnpm install --registry=https://registry.npmjs.org --frozen-lockfile --ignore-scripts --child-concurrency=1
+          }
 
       - name: Build CLI workspace dependencies and desktop-agent CJS bundle
         working-directory: upstream
